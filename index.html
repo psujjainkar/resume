@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashant Shravan Ujjainkar — Web Developer &amp; GIS Specialist</title>
+  <meta name="description" content="Interactive portfolio & resume of Prashant Shravan Ujjainkar — Web Developer with 6+ years of experience in PHP, WordPress, Laravel, React, Next.js, OpenLayers, GeoServer, and ArcGIS." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070b14',
+            cyanx: '#00e5ff',
+            emeraldx: '#10b981',
+            violetx: '#8b5cf6',
+            limex: '#bef264'
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-spatial-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-200">
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Ambient Aurora Blobs & Grain -->
+  <div class="aurora-blob blob-1" aria-hidden="true"></div>
+  <div class="aurora-blob blob-2" aria-hidden="true"></div>
+  <div class="aurora-blob blob-3" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Subtle Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="font-mono-tech text-xs uppercase tracking-[0.3em] text-cyan-400">Initializing Spatial Portfolio</div>
+    <div class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+      Prashant<span class="text-cyan-400">.</span>Ujjainkar
+    </div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+    <div id="loader-percent" class="font-mono-tech text-xs text-slate-400">0%</div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
+    <nav class="glass-nav max-w-6xl mx-auto rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-emerald-400 to-violet-500 p-[1.5px] transition-transform duration-300 group-hover:rotate-6">
+          <span class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center font-display font-bold text-sm text-cyan-300">
+            PU
+          </span>
+        </span>
+        <span class="hidden sm:block font-display font-semibold tracking-tight text-theme">
+          Prashant<span class="text-cyan-400">.</span>dev
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <li><a href="#about" class="nav-link">Summary</a></li>
+        <li><a href="#gis" class="nav-link">GIS Lab</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <button id="cmd-open-btn" type="button" title="Quick Jump (Ctrl+K)"
+          class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-theme text-xs font-mono-tech text-muted-theme hover:text-theme hover:border-cyan-400/50 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.1 6.1a7.5 7.5 0 0 0 10.55 10.55Z" />
+          </svg>
+          <span>Ctrl+K</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+          class="w-9 h-9 rounded-xl border border-theme flex items-center justify-center text-muted-theme hover:text-theme hover:border-cyan-400/50 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+        </button>
+
+        <button id="print-resume-btn" type="button" title="Print / Save Resume as PDF"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl gradient-btn text-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z" />
+          </svg>
+          <span>Print PDF</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu"
+          class="lg:hidden w-9 h-9 rounded-xl border border-theme flex items-center justify-center text-muted-theme hover:text-theme">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="lg:hidden hidden max-w-6xl mx-auto mt-2 glass-nav rounded-2xl p-4">
+      <ul class="flex flex-col gap-2 text-sm font-medium">
+        <li><a href="#about" class="mobile-nav-link block px-3 py-2 rounded-xl text-muted-theme hover:text-theme hover:bg-white/5">Professional Summary</a></li>
+        <li><a href="#gis" class="mobile-nav-link block px-3 py-2 rounded-xl text-muted-theme hover:text-theme hover:bg-white/5">Interactive GIS Lab</a></li>
+        <li><a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-xl text-muted-theme hover:text-theme hover:bg-white/5">Technical Skills</a></li>
+        <li><a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-xl text-muted-theme hover:text-theme hover:bg-white/5">Professional Profile</a></li>
+        <li><a href="#education" class="mobile-nav-link block px-3 py-2 rounded-xl text-muted-theme hover:text-theme hover:bg-white/5">Education &amp; Personal Details</a></li>
+        <li><a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-muted-theme hover:text-theme hover:bg-white/5">Contact</a></li>
+      </ul>
+      <div class="mt-3 pt-3 border-t border-theme flex gap-2">
+        <button type="button" onclick="window.print()" class="flex-1 py-2 rounded-xl gradient-btn text-xs">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 space-y-24">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Hero Text Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bento-card text-xs font-mono-tech text-muted-theme">
+            <span class="pulse-dot"></span>
+            <span>Web Developer &amp; GIS Specialist &middot; 6+ Years Experience</span>
+          </div>
+
+          <h1 class="hero-stagger font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.06] text-theme">
+            Prashant Shravan
+            <span class="block gradient-text mt-1">Ujjainkar</span>
+          </h1>
+
+          <div class="hero-stagger flex items-center gap-2 text-lg sm:text-xl font-medium text-muted-theme min-h-[2rem]">
+            <span class="font-mono-tech text-cyan-400 text-sm">&gt;_</span>
+            <span id="typed-role" class="text-theme"></span><span class="caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-stagger text-base leading-relaxed text-muted-theme max-w-2xl">
+            Accomplished Web Developer designing dynamic, responsive web solutions with PHP, Laravel, React, Next.js, WordPress, and interactive Geographical Information Systems (GIS) powered by OpenLayers, ArcGIS JavaScript API, GeoServer, and PostGIS.
+          </p>
+
+          <!-- Direct Contact Pills -->
+          <div class="hero-stagger flex flex-wrap gap-2.5">
+            <button type="button" data-copy="9730386742" data-label="Mobile number"
+              class="copy-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bento-card text-xs sm:text-sm font-mono-tech text-theme hover:border-cyan-400/50 cursor-pointer">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+              </svg>
+              <span>9730386742</span>
+              <span class="text-[10px] text-subtle-theme">COPY</span>
+            </button>
+
+            <button type="button" data-copy="psujjainkar@gmail.com" data-label="Email address"
+              class="copy-chip inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bento-card text-xs sm:text-sm font-mono-tech text-theme hover:border-cyan-400/50 cursor-pointer">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+              </svg>
+              <span>psujjainkar@gmail.com</span>
+              <span class="text-[10px] text-subtle-theme">COPY</span>
+            </button>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="hero-stagger flex flex-wrap items-center gap-3 pt-1 no-print">
+            <a href="#experience" class="magnetic gradient-btn inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm">
+              <span>Explore Career</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a href="#gis" class="magnetic inline-flex items-center gap-2 px-6 py-3 rounded-2xl bento-card text-sm font-medium text-theme hover:border-emerald-400/50">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18" />
+              </svg>
+              <span>Launch GIS Lab</span>
+            </a>
+            <a href="#contact" class="magnetic inline-flex items-center gap-2 px-5 py-3 rounded-2xl border border-theme text-sm font-medium text-muted-theme hover:text-theme hover:border-violet-400/50 transition-colors">
+              <span>Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Portrait Card Column -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="hero-portrait relative w-full max-w-[390px]">
+            <div class="bento-card rounded-[2rem] p-6 sm:p-7 text-center relative">
+              <!-- Decorative Topographic SVG Behind Portrait -->
+              <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 440" fill="none">
+                <circle cx="200" cy="180" r="148" stroke="url(#topoGrad)" stroke-dasharray="6 8" stroke-width="1" class="orbit-dash" />
+                <circle cx="200" cy="180" r="172" stroke="url(#topoGrad)" stroke-width="0.6" opacity="0.6" />
+                <path d="M20 360 Q110 310 200 355 T380 340" stroke="url(#topoGrad)" stroke-width="1" opacity="0.6" />
+                <path d="M10 385 Q120 335 210 378 T390 362" stroke="url(#topoGrad)" stroke-width="0.8" opacity="0.4" />
+                <defs>
+                  <linearGradient id="topoGrad" x1="0" y1="0" x2="400" y2="440">
+                    <stop offset="0%" stop-color="#00e5ff" />
+                    <stop offset="50%" stop-color="#10b981" />
+                    <stop offset="100%" stop-color="#8b5cf6" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <!-- Rotating Gradient Frame + Profile Photo -->
+              <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 my-2">
+                <div class="portrait-ring w-full h-full">
+                  <div class="portrait-ring-inner">
+                    <img src="assets/profile.jpg" alt="Prashant Shravan Ujjainkar — Web Developer &amp; GIS Specialist"
+                      class="w-full h-full object-cover object-top scale-[1.03]" />
+                  </div>
+                </div>
+
+                <!-- Floating Experience Badge -->
+                <div class="hero-float absolute -right-2 sm:-right-4 top-6 glass-nav rounded-2xl px-3.5 py-2 text-left">
+                  <div class="font-display font-bold text-lg leading-none gradient-text">6+ Yrs</div>
+                  <div class="font-mono-tech text-[10px] text-muted-theme mt-0.5 uppercase tracking-wider">Web &amp; GIS</div>
+                </div>
+
+                <!-- Floating GIS Stack Badge -->
+                <div class="hero-float-alt absolute -left-2 sm:-left-4 bottom-8 glass-nav rounded-2xl px-3 py-2 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="font-mono-tech text-[11px] font-medium text-theme">OpenLayers &middot; GeoServer</span>
+                </div>
+              </div>
+
+              <!-- Location Footer Inside Portrait Card -->
+              <div class="mt-5 pt-4 border-t border-theme flex items-center justify-between gap-3 text-left">
+                <div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-widest text-cyan-400">Base Location</div>
+                  <div class="text-sm font-medium text-theme">Paratwada, Amravati, MH</div>
+                </div>
+                <div class="text-right font-mono-tech text-[10px] text-muted-theme">
+                  <div>21.2557&deg; N</div>
+                  <div>77.5150&deg; E</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Metrics Bar -->
+      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bento-card reveal-up rounded-2xl p-5">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-cyan-400">Experience</div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">
+            <span class="counter" data-target="6">0</span><span class="gradient-text">+</span>
+          </div>
+          <div class="text-xs text-muted-theme mt-1">Years building web &amp; GIS systems</div>
+        </div>
+        <div class="bento-card reveal-up rounded-2xl p-5">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-emerald-400">Organizations</div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">
+            <span class="counter" data-target="4">0</span>
+          </div>
+          <div class="text-xs text-muted-theme mt-1">Wilbert, MRSAC, Convomax &amp; PbuhSoft</div>
+        </div>
+        <div class="bento-card reveal-up rounded-2xl p-5">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-violet-400">GIS Portals</div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">
+            <span class="counter" data-target="3">0</span><span class="gradient-text">+</span>
+          </div>
+          <div class="text-xs text-muted-theme mt-1">HealthGIS, Hydrology &amp; GatishaktiGIS</div>
+        </div>
+        <div class="bento-card reveal-up rounded-2xl p-5">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-lime-400">Tech Stack</div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">
+            <span class="counter" data-target="29">0</span><span class="gradient-text">+</span>
+          </div>
+          <div class="text-xs text-muted-theme mt-1">Frameworks, GIS engines, DBs &amp; tools</div>
+        </div>
+      </div>
+
+      <!-- Infinite Tech Marquee -->
+      <div class="mt-6 bento-card rounded-2xl py-3.5 px-2 no-print">
+        <div class="marquee-viewport">
+          <div id="tech-marquee" class="marquee-track font-mono-tech text-xs text-muted-theme"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROFESSIONAL SUMMARY & PERSONAL INFO ==================== -->
+    <section id="about" class="scroll-mt-28 space-y-6">
+      <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-[0.22em] text-cyan-400">01 &middot; Profile Overview</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">Professional Summary</h2>
+        </div>
+        <span class="font-mono-tech text-xs text-subtle-theme">Web Architecture &middot; Spatial Mapping &middot; CMS</span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <!-- Verbatim Summary Card -->
+        <div class="lg:col-span-7 bento-card reveal-up rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 text-xs font-mono-tech text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full">
+              <span>Full-Stack Web &amp; Geospatial Developer</span>
+            </div>
+            <p class="text-base sm:text-[1.06rem] leading-[1.8] text-muted-theme">
+              Accomplished <strong class="text-theme font-semibold">Web Developer with over 6 years of experience</strong> in designing and developing dynamic, responsive web solutions using <strong class="text-theme font-semibold">PHP, HTML, CSS, Bootstrap, and jQuery</strong>. Skilled in implementing <strong class="text-theme font-semibold">Geographical Information Systems (GIS)</strong> with <strong class="text-theme font-semibold">OpenLayers and GeoServer</strong>, enabling interactive spatial data visualization and mapping. Proficient in <strong class="text-theme font-semibold">WordPress development</strong>, with a strong focus on performance optimization, clean code, and user-friendly design. Known for excellent <strong class="text-theme font-semibold">problem-solving abilities, team collaboration</strong>, and a continuous drive to adopt emerging web technologies.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 pt-4 border-t border-theme">
+            <div class="rounded-2xl p-3.5 bg-white/[0.03] border border-theme">
+              <div class="font-mono-tech text-[10px] uppercase text-cyan-400">Specialty 01</div>
+              <div class="text-sm font-semibold text-theme mt-1">Web &amp; WordPress</div>
+              <div class="text-xs text-muted-theme mt-0.5">Custom themes, plugins, Laravel &amp; React</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/[0.03] border border-theme">
+              <div class="font-mono-tech text-[10px] uppercase text-emerald-400">Specialty 02</div>
+              <div class="text-sm font-semibold text-theme mt-1">GIS Engineering</div>
+              <div class="text-xs text-muted-theme mt-0.5">WMS/WFS, PostGIS, CQL &amp; SLD layers</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/[0.03] border border-theme">
+              <div class="font-mono-tech text-[10px] uppercase text-violet-400">Specialty 03</div>
+              <div class="text-sm font-semibold text-theme mt-1">Client Solutions</div>
+              <div class="text-xs text-muted-theme mt-0.5">Wireframes, CRM integration &amp; SEO</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Details & Address Bento -->
+        <div class="lg:col-span-5 bento-card reveal-up rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold text-theme">Personal Details</h3>
+              <span class="font-mono-tech text-[10px] px-2.5 py-1 rounded-full border border-theme text-cyan-400">VERIFIED</span>
+            </div>
+
+            <dl class="mt-5 divide-y divide-white/10 text-sm">
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-theme shrink-0">Name</dt>
+                <dd class="text-theme font-medium text-right">Prashant Shravan Ujjainkar</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-theme shrink-0">Father&rsquo;s Name</dt>
+                <dd class="text-theme font-medium text-right">Mr. Shravan Bhaiyalal Ujjainkar</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-theme shrink-0">Date Of Birth</dt>
+                <dd class="text-theme font-medium text-right font-mono-tech">15 April 1993</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-theme shrink-0">Marital Status</dt>
+                <dd class="text-theme font-medium text-right">Married</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-theme shrink-0">Mobile</dt>
+                <dd class="text-theme font-medium text-right font-mono-tech">
+                  <a href="tel:9730386742" class="hover:text-cyan-400 transition-colors">9730386742</a>
+                </dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-theme shrink-0">Email</dt>
+                <dd class="text-theme font-medium text-right font-mono-tech break-all">
+                  <a href="mailto:psujjainkar@gmail.com" class="hover:text-cyan-400 transition-colors">psujjainkar@gmail.com</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white/[0.03] border border-theme">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-wider text-subtle-theme">Residential Address</div>
+                <p class="text-xs sm:text-sm text-theme leading-relaxed mt-0.5">
+                  Govardhan Vihar Kandli, Paratwada, Dist : Amravati Tq : Achalpur - 444805, Maharashtra
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE GIS SPATIAL LAB ==================== -->
+    <section id="gis" class="scroll-mt-28 space-y-6 no-print">
+      <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-[0.22em] text-emerald-400">02 &middot; Interactive Showcase</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">GIS Spatial Portal Explorer</h2>
+        </div>
+        <span class="font-mono-tech text-xs text-subtle-theme">Toggle WMS / WFS / SLD / CQL layers &amp; inspect MRSAC portals</span>
+      </div>
+
+      <div class="bento-card reveal-up rounded-3xl p-4 sm:p-6 grid lg:grid-cols-12 gap-6">
+        <!-- Map Viewport -->
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <!-- Layer Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-layer="wms" class="gis-layer-btn active px-3 py-1.5 rounded-xl text-xs font-mono-tech">WMS Polygons</button>
+              <button type="button" data-layer="wfs" class="gis-layer-btn active px-3 py-1.5 rounded-xl text-xs font-mono-tech">WFS Vectors</button>
+              <button type="button" data-layer="sld" class="gis-layer-btn active px-3 py-1.5 rounded-xl text-xs font-mono-tech">SLD Styling</button>
+              <button type="button" data-layer="cql" class="gis-layer-btn px-3 py-1.5 rounded-xl text-xs font-mono-tech">CQL Highlight</button>
+            </div>
+            <div id="gis-coords" class="font-mono-tech text-[11px] text-cyan-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-theme">
+              LAT 21.2557 &middot; LON 77.5150
+            </div>
+          </div>
+
+          <!-- Interactive SVG Spatial Map of Maharashtra Region -->
+          <div class="gis-canvas relative rounded-2xl border border-theme overflow-hidden h-[330px] sm:h-[360px]">
+            <div class="gis-scanline absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent pointer-events-none"></div>
+
+            <svg id="gis-svg" class="w-full h-full" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice">
+              <!-- Topographic Contours (WMS Layer) -->
+              <g id="layer-wms" opacity="0.85">
+                <path d="M90 190 C130 110, 240 80, 340 105 C440 130, 560 75, 625 130 C665 165, 635 245, 560 275 C475 310, 360 280, 260 300 C175 315, 65 260, 90 190 Z"
+                  fill="rgba(0, 229, 255, 0.08)" stroke="#00e5ff" stroke-width="1.3" stroke-dasharray="5 5" />
+                <path d="M155 188 C190 135, 275 118, 355 136 C440 155, 520 112, 575 152 C600 172, 582 225, 520 248 C450 274, 360 250, 285 265 C215 278, 138 232, 155 188 Z"
+                  fill="rgba(16, 185, 129, 0.09)" stroke="#10b981" stroke-width="1.1" />
+                <path d="M235 190 C260 158, 320 148, 378 160 C438 172, 490 145, 520 172 C535 188, 522 218, 480 230 C430 244, 365 230, 315 238 C268 245, 220 218, 235 190 Z"
+                  fill="rgba(139, 92, 246, 0.12)" stroke="#8b5cf6" stroke-width="1" />
+              </g>
+
+              <!-- Vector Network Corridors (WFS Layer) -->
+              <g id="layer-wfs">
+                <path d="M180 220 L315 162 L465 138 L560 178" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-opacity="0.7" />
+                <path d="M180 220 L270 255 L415 232 L560 178" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4" stroke-opacity="0.75" />
+                <path d="M315 162 L415 232" fill="none" stroke="#a78bfa" stroke-width="1.2" stroke-opacity="0.7" />
+                <path d="M315 162 L270 255" fill="none" stroke="#a78bfa" stroke-width="1.2" stroke-opacity="0.6" />
+              </g>
+
+              <!-- SLD Styled Heat Zones -->
+              <g id="layer-sld">
+                <circle cx="315" cy="162" r="46" fill="url(#heatCyan)" />
+                <circle cx="465" cy="138" r="52" fill="url(#heatEmerald)" />
+                <circle cx="415" cy="232" r="42" fill="url(#heatViolet)" />
+                <circle cx="180" cy="220" r="44" fill="url(#heatLime)" />
+              </g>
+
+              <!-- CQL Filtered Bounding Query Box -->
+              <g id="layer-cql" opacity="0" style="transition: opacity 0.35s ease;">
+                <rect x="255" y="105" width="265" height="158" rx="10"
+                  fill="rgba(190, 242, 100, 0.08)" stroke="#bef264" stroke-width="1.8" stroke-dasharray="7 5" />
+                <text x="266" y="122" fill="#bef264" font-family="JetBrains Mono, monospace" font-size="10">
+                  CQL: STATE='MH' AND ACTIVE=true
+                </text>
+              </g>
+
+              <!-- Interactive Portal Nodes -->
+              <g class="map-pin" data-portal="healthgis" transform="translate(315,162)">
+                <circle r="11" fill="#00e5ff" opacity="0.25" class="map-pulse" />
+                <circle r="6.5" fill="#00e5ff" stroke="#070b14" stroke-width="2" />
+                <text x="12" y="-10" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">HealthGIS</text>
+              </g>
+
+              <g class="map-pin" data-portal="hydrology" transform="translate(465,138)">
+                <circle r="11" fill="#10b981" opacity="0.25" class="map-pulse" />
+                <circle r="6.5" fill="#10b981" stroke="#070b14" stroke-width="2" />
+                <text x="12" y="-10" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Hydrology</text>
+              </g>
+
+              <g class="map-pin" data-portal="gatishakti" transform="translate(415,232)">
+                <circle r="11" fill="#a78bfa" opacity="0.25" class="map-pulse" />
+                <circle r="6.5" fill="#a78bfa" stroke="#070b14" stroke-width="2" />
+                <text x="12" y="18" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">GatishaktiGIS</text>
+              </g>
+
+              <g class="map-pin" data-portal="base" transform="translate(180,220)">
+                <circle r="11" fill="#bef264" opacity="0.25" class="map-pulse" />
+                <circle r="6.5" fill="#bef264" stroke="#070b14" stroke-width="2" />
+                <text x="-44" y="22" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Paratwada HQ</text>
+              </g>
+
+              <g class="map-pin" data-portal="mrsac" transform="translate(560,178)">
+                <circle r="9" fill="#38bdf8" opacity="0.25" class="map-pulse" />
+                <circle r="5.5" fill="#38bdf8" stroke="#070b14" stroke-width="2" />
+                <text x="11" y="4" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">MRSAC Node</text>
+              </g>
+
+              <defs>
+                <radialGradient id="heatCyan">
+                  <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="heatEmerald">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="heatViolet">
+                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="heatLime">
+                  <stop offset="0%" stop-color="#bef264" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#bef264" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+            </svg>
+
+            <div class="absolute bottom-3 left-3 font-mono-tech text-[10px] text-slate-300 bg-slate-950/70 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-lg">
+              EPSG:4326 &middot; Click any node to inspect layer metadata
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Node Details Inspector -->
+        <div class="lg:col-span-4 flex flex-col justify-between gap-4">
+          <div id="portal-inspector" class="rounded-2xl p-5 bg-white/[0.03] border border-theme space-y-4 h-full flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span id="portal-badge" class="font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/25">
+                  MRSAC &middot; Web GIS
+                </span>
+                <span id="portal-coord" class="font-mono-tech text-[10px] text-subtle-theme">WMS / WFS</span>
+              </div>
+              <h3 id="portal-title" class="font-display text-2xl font-bold text-theme">HealthGIS Portal</h3>
+              <p id="portal-desc" class="text-sm text-muted-theme leading-relaxed">
+                Interactive geospatial portal developed using ArcGIS JavaScript API and OpenLayers with PostGIS-backed WMS/WFS layers, CQL spatial filtering, and SLD map styling for real-time stakeholder insights.
+              </p>
+              <div id="portal-tags" class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-theme text-[11px] font-mono-tech text-theme">OpenLayers</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-theme text-[11px] font-mono-tech text-theme">GeoServer</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-theme text-[11px] font-mono-tech text-theme">PostGIS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-theme text-[11px] font-mono-tech text-theme">CQL Filters</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-theme">
+              <div class="font-mono-tech text-[10px] uppercase tracking-wider text-subtle-theme">Quick Select Node</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-portal-btn="healthgis" class="portal-quick-btn text-xs font-medium py-2 rounded-xl border border-cyan-400/50 bg-cyan-400/10 text-theme">HealthGIS</button>
+                <button type="button" data-portal-btn="hydrology" class="portal-quick-btn text-xs font-medium py-2 rounded-xl border border-theme text-muted-theme hover:text-theme">Hydrology</button>
+                <button type="button" data-portal-btn="gatishakti" class="portal-quick-btn text-xs font-medium py-2 rounded-xl border border-theme text-muted-theme hover:text-theme">GatishaktiGIS</button>
+                <button type="button" data-portal-btn="base" class="portal-quick-btn text-xs font-medium py-2 rounded-xl border border-theme text-muted-theme hover:text-theme">Paratwada HQ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
+    <section id="skills" class="scroll-mt-28 space-y-6">
+      <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-[0.22em] text-violet-400">03 &middot; Capabilities</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">Technical Skills</h2>
+        </div>
+
+        <div class="relative w-full lg:w-72 no-print">
+          <svg class="w-4 h-4 text-subtle-theme absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.1 6.1a7.5 7.5 0 0 0 10.55 10.55Z" />
+          </svg>
+          <input id="skill-search" type="text" placeholder="Filter skills (e.g. React, GIS, PHP)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-theme text-sm text-theme placeholder:text-subtle-theme focus:outline-none focus:border-cyan-400/60" />
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 no-print" id="skill-filters">
+        <button type="button" data-filter="all" class="filter-pill active px-4 py-2 rounded-xl text-xs font-medium">All Categories</button>
+        <button type="button" data-filter="frontend" class="filter-pill px-4 py-2 rounded-xl text-xs font-medium">Front-End</button>
+        <button type="button" data-filter="backend" class="filter-pill px-4 py-2 rounded-xl text-xs font-medium">Back-End</button>
+        <button type="button" data-filter="database" class="filter-pill px-4 py-2 rounded-xl text-xs font-medium">Database</button>
+        <button type="button" data-filter="gis" class="filter-pill px-4 py-2 rounded-xl text-xs font-medium">GIS Technologies</button>
+        <button type="button" data-filter="cms-tools" class="filter-pill px-4 py-2 rounded-xl text-xs font-medium">CMS &amp; Tools</button>
+        <button type="button" data-filter="other" class="filter-pill px-4 py-2 rounded-xl text-xs font-medium">Software, OS &amp; Other</button>
+      </div>
+
+      <!-- Skills Bento Grid (All 9 PDF Categories) -->
+      <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically by js/main.js with 100% of PDF skill data -->
+      </div>
+      <div id="skills-empty" class="hidden text-center py-10 bento-card rounded-2xl text-sm text-muted-theme">
+        No matching skills found. Try clearing your search filter.
+      </div>
+    </section>
+
+    <!-- ==================== PROFESSIONAL PROFILE / EXPERIENCE ==================== -->
+    <section id="experience" class="scroll-mt-28 space-y-6">
+      <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-[0.22em] text-cyan-400">04 &middot; Career Journey</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">Professional Profile</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print">
+          <button id="expand-all-btn" type="button" class="px-3.5 py-2 rounded-xl border border-theme text-xs font-medium text-muted-theme hover:text-theme hover:border-cyan-400/50 transition-colors">
+            Expand All
+          </button>
+          <button id="collapse-all-btn" type="button" class="px-3.5 py-2 rounded-xl border border-theme text-xs font-medium text-muted-theme hover:text-theme hover:border-cyan-400/50 transition-colors">
+            Collapse All
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline Container -->
+      <div class="relative pl-12 sm:pl-14 space-y-6">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <!-- 1. Wilbert Creations Pvt. Ltd. -->
+        <article class="exp-card relative reveal-up">
+          <div class="timeline-node absolute -left-12 sm:-left-14 top-6 text-cyan-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21" />
+            </svg>
+          </div>
+          <div class="bento-card rounded-3xl p-6 sm:p-7">
+            <button type="button" class="accordion-toggle w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/25">March 2023 &ndash; March 2026</span>
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 border border-theme text-muted-theme">Websites</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-theme mt-2">Wilbert Creations Pvt. Ltd.</h3>
+                <p class="text-sm font-medium text-emerald-400">Web Developer</p>
+              </div>
+              <span class="accordion-icon w-9 h-9 rounded-xl border border-theme flex items-center justify-center text-muted-theme shrink-0 transition-transform duration-300 no-print">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="accordion-body mt-5 pt-5 border-t border-theme space-y-4">
+              <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Project</span>
+                  <div class="text-theme font-medium mt-0.5">Websites</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Type</span>
+                  <div class="text-theme font-medium mt-0.5">Development, Support and Enhancement</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Platform</span>
+                  <div class="text-theme font-medium mt-0.5">WordPress, HTML, CSS, Bootstrap, PHP, Laravel</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider text-cyan-400 mb-3">Responsibility</div>
+                <ul class="space-y-2.5 text-sm text-muted-theme leading-relaxed">
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Designed and implemented new features and functionalities to enhance website performance and user engagement.</span></li>
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Established and maintained the overall website architecture, ensuring scalability, security, and efficient content management.</span></li>
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Ensured high performance, reliability, and uptime by managing all technical aspects of the CMS.</span></li>
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Developed responsive layouts and custom themes/plugins, translating design concepts into fully functional websites.</span></li>
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Created wireframes and mockups to visualize and refine design solutions aligned with client requirements.</span></li>
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Integrated CRM systems to streamline customer data management and improve business processes.</span></li>
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Analyzed and understood client requirements, both technically and functionally, to deliver tailored solutions.</span></li>
+                  <li class="flex gap-3"><span class="text-cyan-400 mt-1 shrink-0">&bull;</span><span>Collaborated directly with clients, participating in requirement gathering sessions and providing technical recommendations to ensure project success.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. MRSAC -->
+        <article class="exp-card relative reveal-up">
+          <div class="timeline-node absolute -left-12 sm:-left-14 top-6 text-emerald-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8" />
+            </svg>
+          </div>
+          <div class="bento-card rounded-3xl p-6 sm:p-7">
+            <button type="button" class="accordion-toggle w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/25">Dec&rsquo; 2021 &ndash; April&rsquo; 2023</span>
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 border border-theme text-muted-theme">GIS Highlight</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-theme mt-2">MRSAC (Maharashtra Remote Sensing Application Center)</h3>
+                <p class="text-sm font-medium text-cyan-400">Assistant Programmer</p>
+              </div>
+              <span class="accordion-icon w-9 h-9 rounded-xl border border-theme flex items-center justify-center text-muted-theme shrink-0 transition-transform duration-300 no-print">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="accordion-body mt-5 pt-5 border-t border-theme space-y-4">
+              <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Project</span>
+                  <div class="text-theme font-medium mt-0.5">Websites, Dashboard, Portals</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Type</span>
+                  <div class="text-theme font-medium mt-0.5">Development, Support and Enhancement</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Platform</span>
+                  <div class="text-theme font-medium mt-0.5">Html, CSS, Bootstrap, PHP, Javascript, JQuery, OpenLayers, Geoserver</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider text-emerald-400 mb-3">Responsibility</div>
+                <ul class="space-y-2.5 text-sm text-muted-theme leading-relaxed">
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Led the development of multiple GIS-based web portals using ArcGIS JavaScript and OpenLayers, providing seamless access and interaction with spatial data for various stakeholders (e.g., HealthGIS, National Hydrology Project, GatishaktiGIS).</span></li>
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Published WMS and WFS layers using PostGIS databases derived from shapefiles.</span></li>
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Implemented and optimized CQL filters for efficient querying and rendering of large geospatial datasets.</span></li>
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Configured SLD styling and layer settings to ensure accurate spatial representation and smooth map performance.</span></li>
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Designed and implemented interactive dashboards for real-time visualization and monitoring of geospatial datasets, enhancing data accessibility and insights.</span></li>
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Developed user-friendly interfaces for complex spatial analysis, enabling dynamic query execution and generation of actionable insights from geospatial data.</span></li>
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Integrated real-time data updates, geospatial filtering, and advanced mapping tools to significantly improve user experience and support critical decision-making processes.</span></li>
+                  <li class="flex gap-3"><span class="text-emerald-400 mt-1 shrink-0">&bull;</span><span>Utilized a wide range of GIS tools and APIs to support location intelligence, map visualization, and feature-layer-based operations, optimizing data utility.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Convomax Digital -->
+        <article class="exp-card relative reveal-up">
+          <div class="timeline-node absolute -left-12 sm:-left-14 top-6 text-violet-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+            </svg>
+          </div>
+          <div class="bento-card rounded-3xl p-6 sm:p-7">
+            <button type="button" class="accordion-toggle w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-violet-400/15 text-violet-300 border border-violet-400/25">May&rsquo; 2017 &ndash; June&rsquo;2019</span>
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 border border-theme text-muted-theme">WordPress &amp; PHP</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-theme mt-2">Convomax Digital</h3>
+                <p class="text-sm font-medium text-violet-400">Web Developer</p>
+              </div>
+              <span class="accordion-icon w-9 h-9 rounded-xl border border-theme flex items-center justify-center text-muted-theme shrink-0 transition-transform duration-300 no-print">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="accordion-body mt-5 pt-5 border-t border-theme space-y-4">
+              <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Project</span>
+                  <div class="text-theme font-medium mt-0.5">Websites</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Type</span>
+                  <div class="text-theme font-medium mt-0.5">Development, Support and Enhancement</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Platform</span>
+                  <div class="text-theme font-medium mt-0.5">WordPress, HTML, CSS, Bootstrap, PHP</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider text-violet-400 mb-3">Responsibility</div>
+                <ul class="space-y-2.5 text-sm text-muted-theme leading-relaxed">
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Designing and implementing new features and functionality</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Establishing and guiding the website&rsquo;s architecture</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Ensuring high-performance and availability, and managing all technical aspects of the CMS</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Helping formulate an effective, responsive design and turning it into a working theme and plugin.</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Building out responsive layouts</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Developing wireframe mockups to illustrate possible solutions</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>CRM integration</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Understanding the requirements of the customer technically and functionally.</span></li>
+                  <li class="flex gap-3"><span class="text-violet-400 mt-1 shrink-0">&bull;</span><span>Mapped client requirements and attended client interaction calls</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. PbuhSoft Pvt.Ltd -->
+        <article class="exp-card relative reveal-up">
+          <div class="timeline-node absolute -left-12 sm:-left-14 top-6 text-lime-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+            </svg>
+          </div>
+          <div class="bento-card rounded-3xl p-6 sm:p-7">
+            <button type="button" class="accordion-toggle w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-lime-400/15 text-lime-300 border border-lime-400/25">Feb&rsquo;2016 &ndash; April&rsquo;2017</span>
+                  <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 border border-theme text-muted-theme">Mobile UI</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-theme mt-2">PbuhSoft Pvt.Ltd</h3>
+                <p class="text-sm font-medium text-lime-400">Android UI designer</p>
+              </div>
+              <span class="accordion-icon w-9 h-9 rounded-xl border border-theme flex items-center justify-center text-muted-theme shrink-0 transition-transform duration-300 no-print">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="accordion-body mt-5 pt-5 border-t border-theme space-y-4">
+              <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Project</span>
+                  <div class="text-theme font-medium mt-0.5">Android App</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Type</span>
+                  <div class="text-theme font-medium mt-0.5">Development, Maintenance and Enhancement</div>
+                </div>
+                <div class="rounded-xl p-3 bg-white/[0.03] border border-theme">
+                  <span class="text-subtle-theme font-mono-tech uppercase">Platform</span>
+                  <div class="text-theme font-medium mt-0.5">Android Studio, Photoshop</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider text-lime-400 mb-3">Responsibilities</div>
+                <ul class="space-y-2.5 text-sm text-muted-theme leading-relaxed">
+                  <li class="flex gap-3"><span class="text-lime-400 mt-1 shrink-0">&bull;</span><span>Translate designs and wireframes into high quality code</span></li>
+                  <li class="flex gap-3"><span class="text-lime-400 mt-1 shrink-0">&bull;</span><span>Design, build, and maintain high performance, reusable, and reliable Java code</span></li>
+                  <li class="flex gap-3"><span class="text-lime-400 mt-1 shrink-0">&bull;</span><span>Ensure the best possible performance, quality, and responsiveness of the application</span></li>
+                  <li class="flex gap-3"><span class="text-lime-400 mt-1 shrink-0">&bull;</span><span>Identify and correct bottlenecks and fix bugs</span></li>
+                  <li class="flex gap-3"><span class="text-lime-400 mt-1 shrink-0">&bull;</span><span>Help maintain code quality</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section id="education" class="scroll-mt-28 space-y-6">
+      <div class="reveal-up">
+        <span class="font-mono-tech text-xs uppercase tracking-[0.22em] text-emerald-400">05 &middot; Academic Background</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bento-card reveal-up rounded-3xl p-6 sm:p-7 flex items-start gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 flex items-center justify-center shrink-0 text-cyan-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/25">2014</span>
+            <h3 class="font-display text-xl font-bold text-theme mt-2.5">Bachelor in Computer Science</h3>
+            <p class="text-sm text-muted-theme mt-1">Amravati University</p>
+          </div>
+        </div>
+
+        <div class="bento-card reveal-up rounded-3xl p-6 sm:p-7 flex items-start gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-400/20 to-cyan-400/20 border border-violet-400/30 flex items-center justify-center shrink-0 text-violet-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-violet-400/15 text-violet-300 border border-violet-400/25">2011</span>
+            <h3 class="font-display text-xl font-bold text-theme mt-2.5">Diploma in Computer Science</h3>
+            <p class="text-sm text-muted-theme mt-1">Nagar Parishad Polytechnic</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="scroll-mt-28 space-y-6">
+      <div class="reveal-up">
+        <span class="font-mono-tech text-xs uppercase tracking-[0.22em] text-cyan-400">06 &middot; Let&rsquo;s Build Together</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-theme mt-1">Get In Touch</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <!-- Contact Info Card -->
+        <div class="lg:col-span-5 bento-card reveal-up rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <h3 class="font-display text-2xl font-bold text-theme">Ready for your next web or GIS project?</h3>
+            <p class="text-sm text-muted-theme leading-relaxed">
+              Reach out for full-stack web development, custom WordPress &amp; Laravel solutions, or interactive geospatial dashboards built with OpenLayers, ArcGIS JS API, and GeoServer.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <a href="tel:9730386742" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.03] border border-theme hover:border-emerald-400/50 transition-colors">
+              <span class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                </svg>
+              </span>
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase text-subtle-theme">Mobile</div>
+                <div class="text-sm font-medium text-theme font-mono-tech">+91 9730386742</div>
+              </div>
+            </a>
+
+            <a href="mailto:psujjainkar@gmail.com" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.03] border border-theme hover:border-cyan-400/50 transition-colors">
+              <span class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <div class="font-mono-tech text-[10px] uppercase text-subtle-theme">Email</div>
+                <div class="text-sm font-medium text-theme font-mono-tech break-all">psujjainkar@gmail.com</div>
+              </div>
+            </a>
+
+            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.03] border border-theme">
+              <span class="w-10 h-10 rounded-xl bg-violet-400/15 text-violet-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                </svg>
+              </span>
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase text-subtle-theme">Address</div>
+                <div class="text-xs sm:text-sm text-theme leading-relaxed">
+                  Govardhan Vihar Kandli, Paratwada, Dist : Amravati Tq : Achalpur - 444805, Maharashtra
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Message Form -->
+        <div class="lg:col-span-7 bento-card reveal-up rounded-3xl p-6 sm:p-8 no-print">
+          <form id="contact-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block font-mono-tech text-[11px] uppercase tracking-wider text-muted-theme mb-1.5">Your Name</label>
+                <input id="sender-name" name="name" type="text" required placeholder="e.g. Rohan Deshmukh"
+                  class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-theme text-sm text-theme placeholder:text-subtle-theme focus:outline-none focus:border-cyan-400/60" />
+              </div>
+              <div>
+                <label for="sender-email" class="block font-mono-tech text-[11px] uppercase tracking-wider text-muted-theme mb-1.5">Your Email</label>
+                <input id="sender-email" name="email" type="email" required placeholder="you@company.com"
+                  class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-theme text-sm text-theme placeholder:text-subtle-theme focus:outline-none focus:border-cyan-400/60" />
+              </div>
+            </div>
+            <div>
+              <label for="sender-subject" class="block font-mono-tech text-[11px] uppercase tracking-wider text-muted-theme mb-1.5">Subject</label>
+              <input id="sender-subject" name="subject" type="text" required placeholder="Web / GIS Project Inquiry"
+                class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-theme text-sm text-theme placeholder:text-subtle-theme focus:outline-none focus:border-cyan-400/60" />
+            </div>
+            <div>
+              <label for="sender-message" class="block font-mono-tech text-[11px] uppercase tracking-wider text-muted-theme mb-1.5">Message</label>
+              <textarea id="sender-message" name="message" rows="4" required placeholder="Share your project timeline, requirements, or opportunity details..."
+                class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-theme text-sm text-theme placeholder:text-subtle-theme focus:outline-none focus:border-cyan-400/60 resize-none"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p id="form-feedback" class="text-xs font-mono-tech text-emerald-400"></p>
+              <button type="submit" class="magnetic gradient-btn inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm">
+                <span>Send via Email</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-theme py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-theme">
+      <div>&copy; <span id="year"></span> <strong class="text-theme">Prashant Shravan Ujjainkar</strong>. Crafted with HTML, Tailwind CSS &amp; GSAP.</div>
+      <div class="flex items-center gap-4 no-print">
+        <a href="#home" class="hover:text-cyan-400 transition-colors font-mono-tech">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div id="command-palette" class="fixed inset-0 z-[160] hidden items-start justify-center pt-24 px-4">
+    <div class="w-full max-w-lg bento-card surface-strong rounded-3xl overflow-hidden border border-cyan-400/30">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-theme">
+        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.1 6.1a7.5 7.5 0 0 0 10.55 10.55Z" />
+        </svg>
+        <input id="cmd-input" type="text" placeholder="Jump to section or run action..."
+          class="w-full bg-transparent text-sm text-theme placeholder:text-subtle-theme focus:outline-none" />
+        <button id="cmd-close-btn" type="button" class="font-mono-tech text-[10px] px-2 py-1 rounded-lg border border-theme text-subtle-theme">ESC</button>
+      </div>
+      <ul id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1 text-sm"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="glass-nav px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-mono-tech text-theme border border-emerald-400/40">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Copied!</span>
+  </div>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Main Interactivity Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
